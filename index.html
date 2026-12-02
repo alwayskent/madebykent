@@ -1,0 +1,2687 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vintage Mediterranean — Keyntra Mulia Kariim</title>
+  <meta name="description" content="Personal branding and editorial creative portfolio of Keyntra Mulia Kariim, Junior Front-End Developer & Designer based in Indonesia.">
+  <meta property="og:title" content="Vintage Mediterranean — Keyntra Mulia Kariim">
+  <meta property="og:description" content="Personal branding and editorial creative portfolio of Keyntra Mulia Kariim, Junior Front-End Developer & Designer based in Indonesia.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & THEME DEFINITIONS
+       ========================================================================== */
+    :root {
+      /* Light Theme: Sun-Washed Mediterranean */
+      --bg-canvas: #F4EBDD;
+      --bg-surface: #E8DDC8;
+      --bg-surface-elevated: #F8F2E7;
+      --bg-surface-tinted: #DFD2BA;
+
+      --text-primary: #40352D;
+      --text-secondary: #554A40;
+      --text-muted: #6E6155;
+
+      --accent-terracotta: #B96545;
+      --accent-sienna: #A94F35;
+      --accent-ink-terracotta: #A94F35;
+      --accent-olive: #727653;
+      --accent-olive-muted: #929477;
+      --accent-blue: #6C9294;
+      --accent-blue-dusty: #91AAAA;
+      --accent-ochre: #C69A57;
+      --accent-sand: #D8C6A8;
+
+      --border-hairline: rgba(64, 53, 45, 0.16);
+      --border-strong: rgba(64, 53, 45, 0.34);
+      --border-frame: #C9B798;
+
+      --btn-primary-bg: #40352D;
+      --btn-primary-text: #F4EBDD;
+      --btn-primary-hover: #A94F35;
+
+      --btn-secondary-bg: transparent;
+      --btn-secondary-text: #40352D;
+      --btn-secondary-border: rgba(64, 53, 45, 0.36);
+
+      --focus-ring: #A94F35;
+      --scrim-modal: rgba(41, 37, 31, 0.62);
+      --shadow-editorial: 0 18px 40px -24px rgba(64, 53, 45, 0.28);
+
+      /* Artwork Palette Tokens */
+      --art-sky-top: #E8DDC8;
+      --art-sky-bottom: #F4EBDD;
+      --art-sun: #C69A57;
+      --art-sea-deep: #6C9294;
+      --art-sea-light: #91AAAA;
+      --art-foam: #F4EBDD;
+      --art-terracotta: #B96545;
+      --art-sienna: #A94F35;
+      --art-olive: #727653;
+      --art-ink: #40352D;
+      --art-skin: #D8C6A8;
+
+      /* Typography Stacks (Offline-First System Stacks) */
+      --font-display: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      --font-body: "Segoe UI", Tahoma, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+      /* Layout & Rhythm */
+      --container-max: 1120px;
+      --measure-prose: 62ch;
+      --radius-frame: 2px;
+      --radius-arch: 999px 999px 2px 2px;
+      --transition-ui: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL BASE & TEXTURE LAYER
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      transition: background-color var(--transition-ui), color var(--transition-ui);
+      position: relative;
+    }
+
+    /* Subtle sun-washed linen & paper ambiance without obstructing legibility */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(198, 154, 87, 0.08), transparent 46%),
+        radial-gradient(circle at 88% 82%, rgba(108, 146, 148, 0.07), transparent 44%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 3px,
+          rgba(64, 53, 45, 0.012) 3px,
+          rgba(64, 53, 45, 0.012) 4px
+        );
+    }
+
+    .site-shell {
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1.25rem;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      z-index: 100;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT CONTAINER & EDITORIAL TYPOGRAPHY HELPERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 2rem;
+    }
+
+    .folio-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-ink-terracotta);
+      margin-bottom: 0.9rem;
+    }
+
+    .editorial-rule {
+      border: 0;
+      border-top: 1px solid var(--border-hairline);
+      margin: 0;
+    }
+
+    .editorial-rule--double {
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-hairline);
+      height: 5px;
+    }
+
+    .numeral-index {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--accent-ink-terracotta);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. HEADER MASTHEAD (STRICT 3-ZONE EDITORIAL BAR)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color var(--transition-ui), border-color var(--transition-ui);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      min-height: 4.5rem;
+    }
+
+    /* Zone 1: Single text wordmark */
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: var(--text-primary);
+    }
+
+    /* Zone 2: Primary navigation links */
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-left: auto;
+    }
+
+    .nav-link {
+      position: relative;
+      text-decoration: none;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      padding-block: 0.45rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color var(--transition-ui);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0.1rem;
+      height: 1.5px;
+      background-color: var(--accent-terracotta);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--transition-ui);
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="page"] {
+      color: var(--text-primary);
+    }
+
+    .nav-link[aria-current="page"]::after,
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link[aria-current="page"] {
+      font-weight: 600;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-left: auto;
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--radius-frame);
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1.5rem 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity var(--transition-ui), transform var(--transition-ui);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      margin-top: 2rem;
+      gap: 0.25rem;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 1rem 0.25rem;
+      min-height: 3rem;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--text-primary);
+    }
+
+    .mobile-nav-link[aria-current="page"] {
+      color: var(--accent-ink-terracotta);
+      font-style: italic;
+    }
+
+    .mobile-drawer-footer {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. MAIN VIEWPORT & PAGE TRANSITION
+       ========================================================================== */
+    .main-content {
+      flex: 1 0 auto;
+      padding-block: 3.5rem 5rem;
+    }
+
+    .page-view {
+      animation: pageEnter 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Shared Editorial Buttons & Links */
+    .btn-editorial {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.45rem;
+      min-height: 2.75rem;
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid var(--btn-primary-bg);
+      border-radius: var(--radius-frame);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color var(--transition-ui), border-color var(--transition-ui), transform var(--transition-ui);
+    }
+
+    .btn-editorial:hover {
+      background-color: var(--btn-primary-hover);
+      border-color: var(--btn-primary-hover);
+    }
+
+    .btn-editorial:active {
+      transform: translateY(1px);
+    }
+
+    .btn-editorial--secondary {
+      background-color: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border: 1px solid var(--btn-secondary-border);
+    }
+
+    .btn-editorial--secondary:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+
+    .link-editorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 2.5rem;
+      font-size: 0.92rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 0.15rem;
+      white-space: nowrap;
+      transition: color var(--transition-ui), border-color var(--transition-ui);
+    }
+
+    .link-editorial:hover {
+      color: var(--accent-ink-terracotta);
+      border-bottom-color: var(--accent-terracotta);
+    }
+
+    /* ==========================================================================
+       6. PAGE 01 — HOME (MEDITERRANEAN EDITORIAL INTRODUCTION)
+       ========================================================================== */
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 3.5rem;
+      align-items: center;
+      padding-bottom: 4rem;
+    }
+
+    .home-hero-title {
+      font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: 1.35rem;
+    }
+
+    .home-hero-title em {
+      font-style: italic;
+      color: var(--accent-ink-terracotta);
+    }
+
+    .home-hero-lead {
+      max-width: 54ch;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      color: var(--text-secondary);
+    }
+
+    .home-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .home-hero-meta {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .arch-plate-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.85rem;
+      align-items: end;
+      justify-self: end;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .arch-frame {
+      padding: 0.85rem;
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-frame);
+      border-radius: var(--radius-arch);
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .arch-inner {
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-arch);
+      background-color: var(--bg-surface);
+      aspect-ratio: 4 / 5;
+    }
+
+    .arch-inner svg,
+    .arch-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vertical-caption {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding-bottom: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .plate-caption {
+      grid-column: 1 / 2;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      font-family: var(--font-display);
+    }
+
+    /* Design x Engineering Ledger */
+    .practice-ledger {
+      padding-block: 3.5rem;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .ledger-divider {
+      width: 1px;
+      height: 100%;
+      min-height: 8rem;
+      background-color: var(--border-hairline);
+    }
+
+    .ledger-heading {
+      font-size: 1.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .ledger-copy {
+      max-width: 48ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .skill-inline-list li {
+      position: relative;
+      padding-left: 0.9rem;
+    }
+
+    .skill-inline-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent-terracotta);
+    }
+
+    /* Selected Works Asymmetric Diptych */
+    .home-works {
+      padding-block: 4rem 3.5rem;
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      line-height: 1.15;
+    }
+
+    .diptych-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.9fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .diptych-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .diptych-item--offset {
+      margin-top: 3rem;
+    }
+
+    .editorial-plate-frame {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-frame);
+      padding: 0.65rem;
+      margin-bottom: 1.25rem;
+      transition: transform var(--transition-ui), border-color var(--transition-ui);
+    }
+
+    .editorial-plate-frame:hover {
+      border-color: var(--accent-terracotta);
+      transform: translateY(-2px);
+    }
+
+    .editorial-plate-inner {
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .editorial-plate-inner--wide {
+      aspect-ratio: 16 / 10;
+    }
+
+    .editorial-plate-inner--tall {
+      aspect-ratio: 4 / 3;
+    }
+
+    .editorial-plate-inner svg,
+    .editorial-plate-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-meta-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-title {
+      font-size: 1.55rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .work-desc {
+      margin-bottom: 1rem;
+      max-width: 48ch;
+    }
+
+    .work-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    /* Journey & Closing Colophon */
+    .home-colophon {
+      padding-top: 3.5rem;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .olive-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .olive-divider::before,
+    .olive-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-hairline);
+    }
+
+    /* ==========================================================================
+       7. PAGE 02 — ABOUT (PERSONAL EDITORIAL PROFILE)
+       ========================================================================== */
+    .about-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-portrait-col {
+      position: sticky;
+      top: 6rem;
+    }
+
+    .about-title {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      line-height: 1.12;
+      margin-bottom: 1.5rem;
+    }
+
+    .dropcap-paragraph {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      max-width: var(--measure-prose);
+      margin-bottom: 2.25rem;
+      color: var(--text-secondary);
+    }
+
+    .dropcap-paragraph::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 3.75rem;
+      line-height: 0.82;
+      padding-right: 0.65rem;
+      padding-top: 0.25rem;
+      color: var(--accent-ink-terracotta);
+    }
+
+    .identity-ledger {
+      margin-block: 2.5rem;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 0.4fr) minmax(0, 1fr);
+      gap: 1rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      align-items: baseline;
+    }
+
+    .ledger-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ledger-value {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--text-primary);
+    }
+
+    .skills-section {
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-group-title {
+      font-size: 1.22rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .skill-entries {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .skill-entry {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed var(--border-hairline);
+    }
+
+    .skill-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .skill-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .about-direction {
+      margin-top: 3rem;
+      padding: 1.75rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .about-direction h3 {
+      font-size: 1.28rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .about-direction p {
+      margin-bottom: 1.25rem;
+      max-width: var(--measure-prose);
+    }
+
+    /* ==========================================================================
+       8. PAGE 03 — PORTFOLIO (CURATED CREATIVE COLLECTION)
+       ========================================================================== */
+    .portfolio-intro {
+      max-width: 66ch;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 3.5rem;
+    }
+
+    .portfolio-title {
+      font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .exhibition-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    .exhibition-entry {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .exhibition-entry:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .exhibition-entry--landscape {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    }
+
+    .exhibition-entry--portrait {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    }
+
+    .exhibition-entry--portrait .exhibition-media {
+      order: 2;
+    }
+
+    .exhibition-entry--portrait .exhibition-body {
+      order: 1;
+    }
+
+    .exhibition-plate {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-frame);
+      padding: 0.85rem;
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .exhibition-plate-inner {
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      background-color: var(--bg-surface);
+    }
+
+    .exhibition-plate-inner--landscape {
+      aspect-ratio: 16 / 10;
+    }
+
+    .exhibition-plate-inner--portrait {
+      aspect-ratio: 4 / 5;
+      max-height: 460px;
+      margin-inline: auto;
+    }
+
+    .exhibition-plate-inner svg,
+    .exhibition-plate-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .exhibition-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .exhibition-name {
+      font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .exhibition-summary {
+      margin-bottom: 1rem;
+      max-width: 52ch;
+    }
+
+    .exhibition-specs {
+      margin-block: 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .exhibition-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.65rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.9rem;
+    }
+
+    .exhibition-spec-label {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .exhibition-spec-value {
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .exhibition-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ==========================================================================
+       9. PAGE 04 — CONTACT (CORRESPONDENCE EDITORIAL)
+       ========================================================================== */
+    .contact-sheet {
+      max-width: 760px;
+      margin-inline: auto;
+      padding: 3rem;
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-frame);
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .contact-title {
+      font-size: clamp(2rem, 3.5vw, 2.85rem);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+    }
+
+    .contact-lead {
+      max-width: 56ch;
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    .channel-list {
+      border-top: 1px solid var(--border-strong);
+      margin-bottom: 2.5rem;
+    }
+
+    .channel-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .channel-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .channel-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--accent-terracotta);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .channel-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .channel-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-colophon {
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       10. PROJECT NOTES DIALOG (MODAL)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: var(--scrim-modal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-ui);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-frame);
+      padding: 2rem;
+      box-shadow: var(--shadow-editorial);
+      transform: translateY(8px);
+      transition: transform var(--transition-ui);
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-close {
+      min-width: 2.5rem;
+      min-height: 2.5rem;
+      border: 1px solid var(--btn-secondary-border);
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+    }
+
+    .modal-plate {
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .modal-plate svg,
+    .modal-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-section-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-ink-terracotta);
+      margin-top: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    /* ==========================================================================
+       11. SITE FOOTER
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 2rem;
+      background-color: var(--bg-canvas);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: color var(--transition-ui);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-ink-terracotta);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .home-hero,
+      .diptych-grid,
+      .about-spread,
+      .exhibition-entry--landscape,
+      .exhibition-entry--portrait {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+      }
+
+      .arch-plate-wrap {
+        justify-self: start;
+        max-width: 380px;
+      }
+
+      .about-portrait-col {
+        position: static;
+        max-width: 380px;
+      }
+
+      .diptych-item--offset {
+        margin-top: 0;
+      }
+
+      .exhibition-entry--portrait .exhibition-media {
+        order: 1;
+      }
+
+      .exhibition-entry--portrait .exhibition-body {
+        order: 2;
+      }
+
+      .practice-ledger {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+      }
+
+      .ledger-divider {
+        width: 100%;
+        height: 1px;
+        min-height: 1px;
+      }
+
+      .home-colophon {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding-inline: 1.25rem;
+      }
+
+      .header-inner {
+        min-height: 4rem;
+        gap: 1rem;
+      }
+
+      .primary-nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .main-content {
+        padding-block: 2.25rem 3.5rem;
+      }
+
+      .skills-columns {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+      }
+
+      .ledger-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.3rem;
+      }
+
+      .contact-sheet {
+        padding: 1.5rem;
+      }
+
+      .channel-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .channel-row .btn-editorial,
+      .channel-row .link-editorial {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .modal-panel {
+        padding: 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to main content</a>
+
+  <div class="site-shell">
+    <!-- Persistent 3-Zone Editorial Masthead -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <a href="#/" class="brand-mark" id="brand-wordmark">Keyntra M. Kariim</a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#/" class="nav-link" data-route="/">Home</a>
+          <a href="#/about" class="nav-link" data-route="/about">About</a>
+          <a href="#/portfolio" class="nav-link" data-route="/portfolio">Portfolio</a>
+          <a href="#/contact" class="nav-link" data-route="/contact">Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-open"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Accessible Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+      <div class="mobile-drawer-top">
+        <span class="brand-mark" id="drawer-brand-wordmark">Keyntra M. Kariim</span>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-close" aria-label="Close navigation menu" style="display:inline-flex;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav-list" aria-label="Mobile navigation">
+        <a href="#/" class="mobile-nav-link" data-route="/">
+          <span>Home</span>
+          <span class="numeral-index">I</span>
+        </a>
+        <a href="#/about" class="mobile-nav-link" data-route="/about">
+          <span>About</span>
+          <span class="numeral-index">II</span>
+        </a>
+        <a href="#/portfolio" class="mobile-nav-link" data-route="/portfolio">
+          <span>Portfolio</span>
+          <span class="numeral-index">III</span>
+        </a>
+        <a href="#/contact" class="mobile-nav-link" data-route="/contact">
+          <span>Contact</span>
+          <span class="numeral-index">IV</span>
+        </a>
+      </nav>
+
+      <div class="mobile-drawer-footer" id="drawer-footer-meta"></div>
+    </div>
+
+    <!-- Active Route Viewport -->
+    <main id="app-main" class="main-content" tabindex="-1">
+      <div class="container" id="app-root"></div>
+    </main>
+
+    <!-- Quiet Editorial Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <div id="footer-identity"></div>
+        <div class="footer-links" id="footer-links"></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Accessible Project Notes Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="folio-kicker" id="modal-project-category"></span>
+          <h2 id="modal-project-title" style="font-size: 1.85rem;"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close project notes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-plate" id="modal-project-plate"></div>
+      <div id="modal-project-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. CENTRALIZED PERSONAL CONTENT CONFIGURATION
+         Edit all identity, biography, education, skills, projects, illustration,
+         and contact preferences here without modifying layout or DOM logic.
+         ======================================================================== */
+      const PORTFOLIO_CONFIG = {
+        siteTitle: "Vintage Mediterranean",
+        brandShort: "Keyntra M. Kariim",
+
+        /* 1.1 Personal Identity */
+        identity: {
+          fullName: "Keyntra Mulia Kariim",
+          role: "Junior Front-End Developer & Designer",
+          location: "Indonesia",
+          heroHeadlineLead: "Bridging clean code",
+          heroHeadlineItalic: "and warm visual craft.",
+          heroIntro:
+            "Based in Indonesia, I build clean, functional, and user-friendly digital experiences—bringing visual clarity and thoughtful front-end structure together.",
+          journeySummary:
+            "Rooted in hands-on study at SMK Al-Hadiid 1 Cileungsi, my work explores how quiet typography, balanced composition, and dependable code turn everyday web interfaces into memorable spaces."
+        },
+
+        /* 1.2 Biography */
+        biography: {
+          headline: "Design clarity meets front-end discipline.",
+          paragraphs: [
+            "Hello there, I'm a junior front-end developer and designer based in Indonesia. I specialize in building clean, functional, and user-friendly digital experiences. I love bridging the gap between design and code to create things that look great and work flawlessly.",
+            "Every project starts with structure and intention: shaping clear information hierarchy, choosing calm proportions, and writing maintainable code so visitors can move effortlessly through what matters."
+          ],
+          directionTitle: "Personal Development Direction",
+          directionBody:
+            "Continuing to refine front-end architecture, responsive layout systems, and accessible interface design—treating each independent build as an opportunity to pair expressive visual direction with reliable browser engineering."
+        },
+
+        /* 1.3 Education */
+        education: [
+          {
+            label: "Education",
+            institution: "SMK Al-Hadiid 1 Cileungsi",
+            location: "Indonesia"
+          }
+        ],
+
+        /* 1.4 Technical Skills (Verified categories; no invented percentages or levels) */
+        skills: {
+          programming: [
+            { name: "Node.js", note: "JavaScript runtime & tooling" },
+            { name: "TypeScript", note: "Typed application logic" },
+            { name: "Python", note: "Scripting & general programming" }
+          ],
+          web: [
+            { name: "HTML", note: "Semantic document structure" },
+            { name: "CSS", note: "Responsive layout & visual systems" }
+          ]
+        },
+
+        /* 1.5 Independent Projects
+           - Leave `screenshot` as "" to display the built-in editorial SVG plate.
+           - Set `screenshot` to a local file path (e.g. "./assets/zorrextour.jpg")
+             or relative URL to override the SVG plate automatically.
+           - Populate `techStack` only with verified project technologies.
+        */
+        projects: [
+          {
+            id: "zorrextour",
+            index: "01",
+            name: "Zorrextour",
+            category: "Travel & Tourism Website",
+            ownership: "Independently created by Keyntra Mulia Kariim",
+            url: "https://zorrextour-worldtrip.vercel.app/",
+            layoutVariant: "landscape",
+            plateKey: "zorrextour",
+            screenshot: "",
+            screenshotAlt: "Editorial preview plate for Zorrextour travel and tourism website",
+            shortOverview:
+              "A travel and tour showcase structured around curated destinations, transparent package pricing, and direct booking inquiries.",
+            purpose:
+              "Designed to help travelers explore tour offerings clearly—organizing destination highlights, pricing transparency, and straightforward WhatsApp inquiry access without visual clutter.",
+            techStack: []
+          },
+          {
+            id: "altair-hospital",
+            index: "02",
+            name: "Altair Hospital",
+            category: "Healthcare & Hospital Website",
+            ownership: "Independently created by Keyntra Mulia Kariim",
+            url: "https://altair-hospital.vercel.app/",
+            layoutVariant: "portrait",
+            plateKey: "altair",
+            screenshot: "",
+            screenshotAlt: "Editorial preview plate for Altair Hospital healthcare website",
+            shortOverview:
+              "An accessible hospital profile and appointment interface prioritizing legibility across age groups, including elderly visitors.",
+            purpose:
+              "Built around calm high-contrast typography and straightforward navigation—presenting medical services, specialist doctor profiles, practice schedules, and a 3-step appointment booking flow via WhatsApp.",
+            techStack: []
+          }
+        ],
+
+        /* 1.6 Profile Illustration Configuration
+           - Default renders the built-in vintage Mediterranean Sea inline-SVG illustration.
+           - To swap in your own artwork later without changing layout code, set
+             `customAssetUrl` to a local file path (e.g. "./profile-mediterranean.png").
+        */
+        profileIllustration: {
+          customAssetUrl: "",
+          alt: "Vintage editorial illustration depicting a man resting peacefully in the sun-washed Mediterranean Sea",
+          caption: "Plate II — Study of Calm Horizon, Mediterranean Sea"
+        },
+
+        /* 1.7 Social Accounts & 1.8 Contact Information */
+        social: {
+          instagram: {
+            label: "Instagram",
+            username: "@wannabekent",
+            url: "https://instagram.com/wannabekent",
+            description: "Visual explorations, everyday notes, and direct messages."
+          },
+          github: {
+            label: "GitHub",
+            username: "alwayskent",
+            url: "https://github.com/alwayskent",
+            description: "Source repositories, independent builds, and front-end experiments."
+          }
+        },
+        contact: {
+          heading: "Open a thoughtful conversation.",
+          intro:
+            "Whether you want to discuss a front-end interface, collaborate on a creative web project, or share feedback on my work, feel free to reach out through any of the verified channels below.",
+          closingNote: "Thank you for taking the time to read through this folio.",
+          whatsapp: {
+            label: "WhatsApp",
+            displayNumber: "0856 9223 2627",
+            url: "https://wa.me/6285692232627",
+            showPhoneNumber: false,
+            buttonText: "Message on WhatsApp",
+            description: "Direct personal messaging for inquiries and collaboration."
+          }
+        }
+      };
+
+      /* ========================================================================
+         2. SAFE DOM & SVG HELPERS
+         ======================================================================== */
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (key) {
+            const val = attrs[key];
+            if (val === undefined || val === null || val === false) return;
+            if (key === "className") {
+              node.className = val;
+            } else if (key === "textContent") {
+              node.textContent = val;
+            } else if (key.indexOf("on") === 0 && typeof val === "function") {
+              node.addEventListener(key.slice(2).toLowerCase(), val);
+            } else {
+              node.setAttribute(key, String(val));
+            }
+          });
+        }
+        if (children !== undefined && children !== null) {
+          const list = Array.isArray(children) ? children : [children];
+          list.forEach(function (child) {
+            if (child === undefined || child === null || child === false) return;
+            if (typeof child === "string" || typeof child === "number") {
+              node.appendChild(document.createTextNode(String(child)));
+            } else {
+              node.appendChild(child);
+            }
+          });
+        }
+        return node;
+      }
+
+      function svgEl(tag, attrs, children) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (key) {
+            const val = attrs[key];
+            if (val !== undefined && val !== null) {
+              node.setAttribute(key, String(val));
+            }
+          });
+        }
+        if (children) {
+          const list = Array.isArray(children) ? children : [children];
+          list.forEach(function (child) {
+            if (child === undefined || child === null || child === false) return;
+            node.appendChild(
+              typeof child === "string" || typeof child === "number"
+                ? document.createTextNode(String(child))
+                : child
+            );
+          });
+        }
+        return node;
+      }
+
+      /* Consistent Inline UI Icons */
+      function createChannelIcon(kind) {
+        const attrs = {
+          width: "20",
+          height: "20",
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "1.6",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "aria-hidden": "true"
+        };
+
+        if (kind === "whatsapp") {
+          return svgEl("svg", attrs, [
+            svgEl("path", { d: "M21 11.5a8.5 8.5 0 0 1-12.5 7.4L4 20l1.2-4.2A8.5 8.5 0 1 1 21 11.5Z" }),
+            svgEl("path", { d: "M9.5 9.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.2.7l-.4.4a6.4 6.4 0 0 0 2.7 2.7l.4-.4c.2-.2.5-.3.7-.2l1.7.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.5.8-.6.3-1.8.4-3.4-.3-1.6-.7-3.4-2.5-4.1-4.1-.7-1.6-.6-2.8-.3-3.4Z" })
+          ]);
+        }
+
+        if (kind === "instagram") {
+          return svgEl("svg", attrs, [
+            svgEl("rect", { x: "3", y: "3", width: "18", height: "18", rx: "5" }),
+            svgEl("circle", { cx: "12", cy: "12", r: "4" }),
+            svgEl("circle", { cx: "17.5", cy: "6.5", r: "0.75", fill: "currentColor" })
+          ]);
+        }
+
+        return svgEl("svg", attrs, [
+          svgEl("path", { d: "M9 19c-4.5 1.4-4.5-2.3-6-2.8m12 5.3v-3.5c0-1 .1-1.4-.5-2 2.5-.3 5.2-1.2 5.2-5.6 0-1.2-.4-2.3-1.2-3.1.1-.3.5-1.5-.1-3.1 0 0-1-.3-3.3 1.2a11.3 11.3 0 0 0-6 0C6.8 3.9 5.8 4.2 5.8 4.2c-.6 1.6-.2 2.8-.1 3.1-.8.8-1.2 1.9-1.2 3.1 0 4.4 2.7 5.3 5.2 5.6-.4.4-.5 1-.5 2v3.5" })
+        ]);
+      }
+
+      function createOliveDividerSvg() {
+        return svgEl("svg", {
+          width: "64",
+          height: "24",
+          viewBox: "0 0 64 24",
+          fill: "none",
+          "aria-hidden": "true"
+        }, [
+          svgEl("path", {
+            d: "M6 15 C20 12, 40 12, 58 9",
+            stroke: "var(--accent-olive)",
+            "stroke-width": "1.3",
+            "stroke-linecap": "round"
+          }),
+          svgEl("path", {
+            d: "M18 13 C15 7, 21 5, 23 11 Z",
+            fill: "var(--accent-olive-muted)"
+          }),
+          svgEl("path", {
+            d: "M30 12 C28 18, 34 19, 35 12 Z",
+            fill: "var(--accent-olive)"
+          }),
+          svgEl("path", {
+            d: "M42 11 C40 5, 46 4, 47 10 Z",
+            fill: "var(--accent-olive-muted)"
+          }),
+          svgEl("circle", {
+            cx: "26",
+            cy: "14.5",
+            r: "1.8",
+            fill: "var(--accent-terracotta)"
+          }),
+          svgEl("circle", {
+            cx: "50",
+            cy: "11.8",
+            r: "1.7",
+            fill: "var(--accent-terracotta)"
+          })
+        ]);
+      }
+
+      /* ========================================================================
+         3. BESPOKE VINTAGE MEDITERRANEAN INLINE-SVG ILLUSTRATIONS
+         ======================================================================== */
+      function buildHomeHeroSvg() {
+        return svgEl("svg", {
+          viewBox: "0 0 400 500",
+          role: "img",
+          "aria-label": "Vintage Mediterranean architectural coastal illustration with sun-washed terrace, olive sprig, and terracotta vessel"
+        }, [
+          svgEl("defs", {}, [
+            svgEl("linearGradient", { id: "hero-sky", x1: "0", y1: "0", x2: "0", y2: "1" }, [
+              svgEl("stop", { offset: "0%", "stop-color": "var(--art-sky-top)" }),
+              svgEl("stop", { offset: "100%", "stop-color": "var(--art-sky-bottom)" })
+            ]),
+            svgEl("pattern", { id: "hero-stipple", width: "8", height: "8", patternUnits: "userSpaceOnUse" }, [
+              svgEl("circle", { cx: "2", cy: "2", r: "0.55", fill: "var(--art-ink)", opacity: "0.08" }),
+              svgEl("circle", { cx: "6", cy: "6", r: "0.45", fill: "var(--art-ink)", opacity: "0.06" })
+            ])
+          ]),
+          /* Sky background */
+          svgEl("rect", { width: "400", height: "500", fill: "url(#hero-sky)" }),
+          /* Sun disc */
+          svgEl("circle", { cx: "248", cy: "152", r: "56", fill: "var(--art-sun)", opacity: "0.88" }),
+          svgEl("circle", { cx: "248", cy: "152", r: "68", fill: "none", stroke: "var(--art-sun)", "stroke-width": "1", "stroke-dasharray": "3 5", opacity: "0.6" }),
+          /* Distant coastal headland */
+          svgEl("path", {
+            d: "M0 296 Q90 250 185 282 T340 272 L400 286 L400 330 L0 330 Z",
+            fill: "var(--accent-sand)",
+            opacity: "0.7"
+          }),
+          /* Mediterranean Sea */
+          svgEl("rect", { x: "0", y: "306", width: "400", height: "194", fill: "var(--art-sea-deep)" }),
+          svgEl("path", { d: "M0 328 Q60 318 120 328 T240 328 T360 328 T420 328", fill: "none", stroke: "var(--art-sea-light)", "stroke-width": "2" }),
+          svgEl("path", { d: "M-20 356 Q50 346 110 356 T230 356 T350 356 T420 356", fill: "none", stroke: "var(--art-foam)", "stroke-width": "1.2", opacity: "0.55" }),
+          svgEl("path", { d: "M10 388 Q80 379 140 388 T270 388 T390 388", fill: "none", stroke: "var(--art-sea-light)", "stroke-width": "1.6", opacity: "0.75" }),
+          /* Architectural foreground terrace wall */
+          svgEl("path", { d: "M0 402 L185 402 L170 500 L0 500 Z", fill: "var(--bg-surface-elevated)", stroke: "var(--art-ink)", "stroke-width": "1.2", opacity: "0.95" }),
+          svgEl("line", { x1: "0", y1: "408", x2: "184", y2: "408", stroke: "var(--art-terracotta)", "stroke-width": "2" }),
+          /* Handcrafted terracotta amphora */
+          svgEl("path", {
+            d: "M84 402 C68 386 67 354 83 338 L85 322 L107 322 L109 338 C125 354 124 386 108 402 Z",
+            fill: "var(--art-terracotta)",
+            stroke: "var(--art-ink)",
+            "stroke-width": "1.3"
+          }),
+          svgEl("path", {
+            d: "M83 338 C71 334 69 322 85 325 M109 338 C121 334 123 322 107 325",
+            fill: "none",
+            stroke: "var(--art-ink)",
+            "stroke-width": "1.3"
+          }),
+          svgEl("ellipse", { cx: "96", cy: "322", rx: "13", ry: "3.5", fill: "var(--art-sienna)", stroke: "var(--art-ink)", "stroke-width": "1.1" }),
+          /* Olive branch emerging */
+          svgEl("path", { d: "M96 322 Q105 278 134 250", fill: "none", stroke: "var(--art-olive)", "stroke-width": "1.6" }),
+          svgEl("path", { d: "M108 292 C98 282 106 270 115 282 Z", fill: "var(--art-olive)" }),
+          svgEl("path", { d: "M119 275 C128 281 134 268 122 264 Z", fill: "var(--accent-olive-muted)" }),
+          svgEl("path", { d: "M128 260 C118 249 128 240 135 251 Z", fill: "var(--art-olive)" }),
+          /* Distant sail */
+          svgEl("path", { d: "M304 298 L304 264 L326 294 Z", fill: "var(--art-foam)", opacity: "0.9" }),
+          svgEl("path", { d: "M296 299 L330 299 L323 305 L302 305 Z", fill: "var(--art-ink)", opacity: "0.75" }),
+          /* Analog print stipple overlay */
+          svgEl("rect", { width: "400", height: "500", fill: "url(#hero-stipple)" })
+        ]);
+      }
+
+      /* Artistic vintage illustration depicting a man in the Mediterranean Sea */
+      function buildMediterraneanManSvg() {
+        return svgEl("svg", {
+          viewBox: "0 0 400 500",
+          role: "img",
+          "aria-label": PORTFOLIO_CONFIG.profileIllustration.alt
+        }, [
+          svgEl("defs", {}, [
+            svgEl("linearGradient", { id: "med-sea-sky", x1: "0", y1: "0", x2: "0", y2: "1" }, [
+              svgEl("stop", { offset: "0%", "stop-color": "var(--art-sky-top)" }),
+              svgEl("stop", { offset: "58%", "stop-color": "var(--art-sky-bottom)" }),
+              svgEl("stop", { offset: "100%", "stop-color": "var(--art-sun)", "stop-opacity": "0.35" })
+            ]),
+            svgEl("linearGradient", { id: "med-sea-water", x1: "0", y1: "0", x2: "0", y2: "1" }, [
+              svgEl("stop", { offset: "0%", "stop-color": "var(--art-sea-light)" }),
+              svgEl("stop", { offset: "45%", "stop-color": "var(--art-sea-deep)" }),
+              svgEl("stop", { offset: "100%", "stop-color": "var(--art-sea-deep)" })
+            ]),
+            svgEl("pattern", { id: "med-print-grain", width: "10", height: "10", patternUnits: "userSpaceOnUse" }, [
+              svgEl("circle", { cx: "3", cy: "3", r: "0.6", fill: "var(--art-ink)", opacity: "0.08" }),
+              svgEl("circle", { cx: "8", cy: "7", r: "0.5", fill: "var(--art-ink)", opacity: "0.06" })
+            ])
+          ]),
+
+          /* Sun-washed sky */
+          svgEl("rect", { width: "400", height: "272", fill: "url(#med-sea-sky)" }),
+
+          /* Warm Mediterranean sun & painterly reflection halo */
+          svgEl("circle", { cx: "200", cy: "178", r: "52", fill: "var(--art-sun)", opacity: "0.9" }),
+          svgEl("circle", { cx: "200", cy: "178", r: "70", fill: "none", stroke: "var(--art-terracotta)", "stroke-width": "0.9", opacity: "0.45" }),
+
+          /* Distant Mediterranean cliffs & terracotta rooftops */
+          svgEl("path", {
+            d: "M0 245 Q62 212 118 238 L142 252 L0 252 Z",
+            fill: "var(--art-olive)",
+            opacity: "0.5"
+          }),
+          svgEl("path", {
+            d: "M272 252 L308 228 Q356 206 400 232 L400 252 Z",
+            fill: "var(--art-terracotta)",
+            opacity: "0.38"
+          }),
+
+          /* Sea body */
+          svgEl("rect", { x: "0", y: "248", width: "400", height: "252", fill: "url(#med-sea-water)" }),
+
+          /* Painterly sun shimmer column on water */
+          svgEl("ellipse", { cx: "200", cy: "265", rx: "56", ry: "8", fill: "var(--art-sun)", opacity: "0.48" }),
+          svgEl("ellipse", { cx: "200", cy: "285", rx: "40", ry: "6", fill: "var(--art-sun)", opacity: "0.36" }),
+
+          /* Gentle swell lines behind figure */
+          svgEl("path", { d: "M-10 278 Q65 268 135 278 T285 278 T410 278", fill: "none", stroke: "var(--art-foam)", "stroke-width": "1.4", opacity: "0.55" }),
+          svgEl("path", { d: "M-10 306 Q55 296 125 306 T265 306 T410 306", fill: "none", stroke: "var(--art-foam)", "stroke-width": "1.2", opacity: "0.4" }),
+
+          /* Man in the Mediterranean Sea (Artistic Hand-Painted Silhouette & Form) */
+          svgEl("g", { id: "mediterranean-figure" }, [
+            /* Soft water shadow around shoulders */
+            svgEl("ellipse", { cx: "200", cy: "374", rx: "78", ry: "16", fill: "var(--art-ink)", opacity: "0.14" }),
+            /* Torso & relaxed shoulders emerging from water */
+            svgEl("path", {
+              d: "M138 372 C142 338 164 324 200 324 C236 324 258 338 262 372 Z",
+              fill: "var(--art-skin)",
+              stroke: "var(--art-ink)",
+              "stroke-width": "1.35"
+            }),
+            /* Subtle painterly chest/collarbone brushwork */
+            svgEl("path", {
+              d: "M172 342 Q200 352 228 342",
+              fill: "none",
+              stroke: "var(--art-terracotta)",
+              "stroke-width": "1.3",
+              opacity: "0.65"
+            }),
+            /* Neck */
+            svgEl("path", {
+              d: "M186 304 L186 328 Q200 334 214 328 L214 304 Z",
+              fill: "var(--art-skin)",
+              stroke: "var(--art-ink)",
+              "stroke-width": "1.25"
+            }),
+            /* Head tilted gently toward horizon light */
+            svgEl("ellipse", {
+              cx: "200",
+              cy: "282",
+              rx: "23",
+              ry: "28",
+              fill: "var(--art-skin)",
+              stroke: "var(--art-ink)",
+              "stroke-width": "1.35"
+            }),
+            /* Painterly hair silhouette */
+            svgEl("path", {
+              d: "M176 280 C174 254 192 246 206 248 C222 250 227 265 224 282 C219 268 208 264 196 265 C185 266 180 273 176 280 Z",
+              fill: "var(--art-ink)"
+            }),
+            /* Serene minimal facial features */
+            svgEl("path", {
+              d: "M189 282 Q193 280 196 282 M205 282 Q209 280 213 282",
+              fill: "none",
+              stroke: "var(--art-ink)",
+              "stroke-width": "1.25",
+              "stroke-linecap": "round"
+            }),
+            svgEl("path", {
+              d: "M195 296 Q200 299 205 296",
+              fill: "none",
+              stroke: "var(--art-sienna)",
+              "stroke-width": "1.2",
+              "stroke-linecap": "round"
+            })
+          ]),
+
+          /* Foreground Mediterranean wave crest washing across torso */
+          svgEl("path", {
+            d: "M0 370 Q58 358 115 370 T235 370 T350 370 T410 368 L410 500 L0 500 Z",
+            fill: "var(--art-sea-deep)"
+          }),
+          svgEl("path", {
+            d: "M-10 372 Q58 360 115 372 T235 372 T350 372 T410 370",
+            fill: "none",
+            stroke: "var(--art-foam)",
+            "stroke-width": "2.4",
+            "stroke-linecap": "round"
+          }),
+          svgEl("path", {
+            d: "M24 405 Q92 396 156 406 T288 404 T388 408",
+            fill: "none",
+            stroke: "var(--art-sea-light)",
+            "stroke-width": "1.7"
+          }),
+          svgEl("path", {
+            d: "M-10 442 Q74 432 145 442 T295 442 T410 440",
+            fill: "none",
+            stroke: "var(--art-foam)",
+            "stroke-width": "1.2",
+            opacity: "0.48"
+          }),
+
+          /* Decorative framing olive sprigs in lower corners */
+          svgEl("path", { d: "M26 484 Q42 454 66 436", fill: "none", stroke: "var(--art-olive)", "stroke-width": "1.6" }),
+          svgEl("path", { d: "M42 462 C32 454 38 442 48 452 Z", fill: "var(--art-olive)" }),
+          svgEl("path", { d: "M55 448 C65 454 67 440 56 438 Z", fill: "var(--accent-olive-muted)" }),
+
+          /* Vintage print grain texture */
+          svgEl("rect", { width: "400", height: "500", fill: "url(#med-print-grain)" })
+        ]);
+      }
+
+      function buildProjectPlateSvg(plateKey) {
+        if (plateKey === "zorrextour") {
+          return svgEl("svg", {
+            viewBox: "0 0 640 400",
+            role: "img",
+            "aria-label": PORTFOLIO_CONFIG.projects[0].screenshotAlt
+          }, [
+            svgEl("rect", { width: "640", height: "400", fill: "var(--bg-surface)" }),
+            /* Editorial broadsheet border */
+            svgEl("rect", { x: "20", y: "20", width: "600", height: "360", fill: "var(--bg-surface-elevated)", stroke: "var(--border-frame)", "stroke-width": "1.5" }),
+            /* Warm coastal horizon band */
+            svgEl("rect", { x: "38", y: "38", width: "330", height: "324", fill: "var(--art-sky-top)" }),
+            svgEl("circle", { cx: "202", cy: "148", r: "48", fill: "var(--art-sun)", opacity: "0.88" }),
+            svgEl("path", { d: "M38 228 Q125 190 212 222 T368 214 L368 260 L38 260 Z", fill: "var(--art-olive)", opacity: "0.75" }),
+            svgEl("rect", { x: "38", y: "248", width: "330", height: "114", fill: "var(--art-sea-deep)" }),
+            svgEl("path", { d: "M38 280 Q110 270 182 280 T326 280 T368 280", fill: "none", stroke: "var(--art-foam)", "stroke-width": "1.5", opacity: "0.65" }),
+            svgEl("path", { d: "M38 312 Q110 302 182 312 T326 312", fill: "none", stroke: "var(--art-sea-light)", "stroke-width": "1.4" }),
+            /* Compass rose accent */
+            svgEl("circle", { cx: "92", cy: "92", r: "22", fill: "none", stroke: "var(--art-ink)", "stroke-width": "1", opacity: "0.55" }),
+            svgEl("path", { d: "M92 66 L96 88 L118 92 L96 96 L92 118 L88 96 L66 92 L88 88 Z", fill: "var(--art-terracotta)", opacity: "0.85" }),
+            /* Right editorial itinerary mock lines */
+            svgEl("text", { x: "394", y: "74", fill: "var(--accent-terracotta)", "font-family": "monospace", "font-size": "11", "letter-spacing": "2" }, "WORLD TRIP FOLIO"),
+            svgEl("line", { x1: "394", y1: "88", x2: "592", y2: "88", stroke: "var(--border-strong)", "stroke-width": "1" }),
+            svgEl("rect", { x: "394", y: "110", width: "160", height: "14", fill: "var(--art-ink)", opacity: "0.82" }),
+            svgEl("rect", { x: "394", y: "136", width: "194", height: "7", fill: "var(--text-muted)", opacity: "0.45" }),
+            svgEl("rect", { x: "394", y: "152", width: "172", height: "7", fill: "var(--text-muted)", opacity: "0.45" }),
+            /* Package rows */
+            svgEl("rect", { x: "394", y: "184", width: "198", height: "44", fill: "none", stroke: "var(--border-frame)", "stroke-width": "1" }),
+            svgEl("rect", { x: "408", y: "199", width: "92", height: "8", fill: "var(--art-ink)", opacity: "0.7" }),
+            svgEl("rect", { x: "530", y: "199", width: "46", height: "8", fill: "var(--art-terracotta)" }),
+            svgEl("rect", { x: "394", y: "240", width: "198", height: "44", fill: "none", stroke: "var(--border-frame)", "stroke-width": "1" }),
+            svgEl("rect", { x: "408", y: "255", width: "106", height: "8", fill: "var(--art-ink)", opacity: "0.7" }),
+            svgEl("rect", { x: "530", y: "255", width: "46", height: "8", fill: "var(--art-terracotta)" }),
+            /* Direct WhatsApp booking CTA bar */
+            svgEl("rect", { x: "394", y: "310", width: "148", height: "34", fill: "var(--art-terracotta)" }),
+            svgEl("rect", { x: "414", y: "324", width: "108", height: "6", fill: "var(--art-foam)" })
+          ]);
+        }
+
+        /* Altair Hospital Tall Architectural Plate */
+        return svgEl("svg", {
+          viewBox: "0 0 400 500",
+          role: "img",
+          "aria-label": PORTFOLIO_CONFIG.projects[1].screenshotAlt
+        }, [
+          svgEl("rect", { width: "400", height: "500", fill: "var(--bg-surface)" }),
+          svgEl("rect", { x: "20", y: "20", width: "360", height: "460", fill: "var(--bg-surface-elevated)", stroke: "var(--border-frame)", "stroke-width": "1.5" }),
+          /* Serene arched sanctuary header */
+          svgEl("path", {
+            d: "M52 248 L52 138 A148 112 0 0 1 348 138 L348 248 Z",
+            fill: "var(--art-sea-deep)",
+            opacity: "0.2"
+          }),
+          svgEl("path", {
+            d: "M82 248 L82 152 A118 92 0 0 1 318 152 L318 248",
+            fill: "none",
+            stroke: "var(--art-sea-deep)",
+            "stroke-width": "1.6"
+          }),
+          /* Clinical star / cross emblem */
+          svgEl("rect", { x: "192", y: "104", width: "16", height: "56", fill: "var(--art-sea-deep)" }),
+          svgEl("rect", { x: "172", y: "124", width: "56", height: "16", fill: "var(--art-sea-deep)" }),
+          svgEl("circle", { cx: "200", cy: "132", r: "42", fill: "none", stroke: "var(--art-terracotta)", "stroke-width": "1", "stroke-dasharray": "4 4" }),
+          /* Accessible 3-Step Booking Architecture Diagram */
+          svgEl("text", { x: "52", y: "282", fill: "var(--accent-terracotta)", "font-family": "monospace", "font-size": "11", "letter-spacing": "2" }, "CARE & APPOINTMENT FLOW"),
+          svgEl("line", { x1: "52", y1: "294", x2: "348", y2: "294", stroke: "var(--border-strong)", "stroke-width": "1" }),
+          /* Step 01 */
+          svgEl("circle", { cx: "68", cy: "330", r: "12", fill: "var(--art-sea-deep)" }),
+          svgEl("rect", { x: "94", y: "323", width: "145", height: "8", fill: "var(--art-ink)", opacity: "0.78" }),
+          svgEl("rect", { x: "94", y: "337", width: "212", height: "6", fill: "var(--text-muted)", opacity: "0.42" }),
+          /* Step 02 */
+          svgEl("circle", { cx: "68", cy: "378", r: "12", fill: "var(--art-olive)" }),
+          svgEl("rect", { x: "94", y: "371", width: "162", height: "8", fill: "var(--art-ink)", opacity: "0.78" }),
+          svgEl("rect", { x: "94", y: "385", width: "196", height: "6", fill: "var(--text-muted)", opacity: "0.42" }),
+          /* Step 03 */
+          svgEl("circle", { cx: "68", cy: "426", r: "12", fill: "var(--art-terracotta)" }),
+          svgEl("rect", { x: "94", y: "419", width: "130", height: "8", fill: "var(--art-ink)", opacity: "0.78" }),
+          svgEl("rect", { x: "94", y: "433", width: "184", height: "6", fill: "var(--text-muted)", opacity: "0.42" })
+        ]);
+      }
+
+      function renderProjectVisual(project) {
+        if (project.screenshot) {
+          const img = el("img", {
+            src: project.screenshot,
+            alt: project.screenshotAlt || project.name,
+            referrerPolicy: "no-referrer"
+          });
+          img.addEventListener("error", function () {
+            if (img.parentNode) {
+              img.parentNode.replaceChild(buildProjectPlateSvg(project.plateKey), img);
+            }
+          });
+          return img;
+        }
+        return buildProjectPlateSvg(project.plateKey);
+      }
+
+      function renderProfileVisual() {
+        const cfg = PORTFOLIO_CONFIG.profileIllustration;
+        if (cfg.customAssetUrl) {
+          const img = el("img", {
+            src: cfg.customAssetUrl,
+            alt: cfg.alt,
+            referrerPolicy: "no-referrer"
+          });
+          img.addEventListener("error", function () {
+            if (img.parentNode) {
+              img.parentNode.replaceChild(buildMediterraneanManSvg(), img);
+            }
+          });
+          return img;
+        }
+        return buildMediterraneanManSvg();
+      }
+
+      /* ========================================================================
+         5. ACCESSIBLE MODAL DIALOG (PROJECT NOTES)
+         ======================================================================== */
+      let lastFocusedBeforeModal = null;
+
+      function openProjectModal(project, triggerEl) {
+        const backdrop = document.getElementById("project-modal");
+        const categoryEl = document.getElementById("modal-project-category");
+        const titleEl = document.getElementById("modal-project-title");
+        const plateEl = document.getElementById("modal-project-plate");
+        const bodyEl = document.getElementById("modal-project-body");
+        const closeBtn = document.getElementById("modal-close-btn");
+        if (!backdrop || !titleEl || !plateEl || !bodyEl) return;
+
+        lastFocusedBeforeModal = triggerEl || document.activeElement;
+        categoryEl.textContent = "Plate " + project.index + " — " + project.category;
+        titleEl.textContent = project.name;
+        plateEl.replaceChildren(renderProjectVisual(project));
+
+        const notes = [];
+        notes.push(el("div", { className: "modal-section-title", textContent: "Overview" }));
+        notes.push(el("p", { textContent: project.shortOverview }));
+
+        notes.push(el("div", { className: "modal-section-title", textContent: "Purpose" }));
+        notes.push(el("p", { textContent: project.purpose }));
+
+        notes.push(el("div", { className: "modal-section-title", textContent: "Authorship" }));
+        notes.push(el("p", { textContent: project.ownership }));
+
+        if (Array.isArray(project.techStack) && project.techStack.length > 0) {
+          notes.push(el("div", { className: "modal-section-title", textContent: "Verified Stack" }));
+          notes.push(el("p", { textContent: project.techStack.join(" · ") }));
+        }
+
+        notes.push(
+          el("div", { className: "exhibition-actions", style: "margin-top: 1.75rem;" }, [
+            el("a", {
+              href: project.url,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "btn-editorial",
+              textContent: "Visit Live Website ↗"
+            })
+          ])
+        );
+
+        bodyEl.replaceChildren.apply(bodyEl, notes);
+        backdrop.hidden = false;
+        requestAnimationFrame(function () {
+          backdrop.classList.add("is-open");
+          if (closeBtn) closeBtn.focus();
+        });
+      }
+
+      function closeProjectModal() {
+        const backdrop = document.getElementById("project-modal");
+        if (!backdrop || backdrop.hidden) return;
+        backdrop.classList.remove("is-open");
+        backdrop.hidden = true;
+        if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+          lastFocusedBeforeModal.focus();
+        }
+      }
+
+      /* ========================================================================
+         6. PAGE RENDERERS (HOME, ABOUT, PORTFOLIO, CONTACT)
+         ======================================================================== */
+      function renderHomePage() {
+        const { identity, skills, projects, education } = PORTFOLIO_CONFIG;
+
+        const heroSection = el("section", { className: "home-hero", "aria-labelledby": "home-hero-heading" }, [
+          el("div", {}, [
+            el("span", {
+              className: "folio-kicker",
+              textContent: "Folio 01 — " + identity.role + " · " + identity.location
+            }),
+            el("h1", { id: "home-hero-heading", className: "home-hero-title" }, [
+              identity.heroHeadlineLead + " ",
+              el("em", { textContent: identity.heroHeadlineItalic })
+            ]),
+            el("p", { className: "home-hero-lead", textContent: identity.heroIntro }),
+            el("div", { className: "home-hero-actions" }, [
+              el("a", { href: "#/portfolio", className: "btn-editorial", textContent: "Explore Selected Works →" }),
+              el("a", { href: "#/about", className: "link-editorial", textContent: "Read Personal Profile" })
+            ]),
+            el("div", { className: "home-hero-meta meta-line" }, [
+              el("span", { textContent: identity.fullName }),
+              el("span", { "aria-hidden": "true", textContent: "·" }),
+              el("span", { textContent: education[0].institution }),
+              el("span", { "aria-hidden": "true", textContent: "·" }),
+              el("span", { textContent: identity.location })
+            ])
+          ]),
+
+          el("figure", { className: "arch-plate-wrap", style: "margin:0;" }, [
+            el("div", { className: "arch-frame" }, [
+              el("div", { className: "arch-inner" }, [buildHomeHeroSvg()])
+            ]),
+            el("span", {
+              className: "vertical-caption",
+              "aria-hidden": "true",
+              textContent: "Edition I — Vintage Mediterranean"
+            }),
+            el("figcaption", {
+              className: "plate-caption",
+              textContent: "Plate I — Sun-washed limestone, sea horizon, and quiet craft."
+            })
+          ])
+        ]);
+
+        /* Design x Engineering Ledger */
+        const allSkills = skills.web.concat(skills.programming);
+        const practiceSection = el("section", { className: "practice-ledger", "aria-label": "Creative and technical focus" }, [
+          el("div", {}, [
+            el("span", { className: "folio-kicker", textContent: "Design Perspective" }),
+            el("h2", { className: "ledger-heading", textContent: "Interface & Editorial Structure" }),
+            el("p", {
+              className: "ledger-copy",
+              textContent:
+                "Focused on readable hierarchy, calm spacing, and human-friendly digital flows—shaped so visual warmth never gets in the way of clarity."
+            }),
+            el("a", { href: "#/about", className: "link-editorial", textContent: "About my approach →" })
+          ]),
+
+          el("div", { className: "ledger-divider", "aria-hidden": "true" }),
+
+          el("div", {}, [
+            el("span", { className: "folio-kicker", textContent: "Technical Foundations" }),
+            el("h2", { className: "ledger-heading", textContent: "Core Languages & Web Craft" }),
+            el("p", {
+              className: "ledger-copy",
+              textContent:
+                "Translating layout intent into structured semantic markup, responsive styling, and dependable client-side code."
+            }),
+            el(
+              "ul",
+              { className: "skill-inline-list" },
+              allSkills.map(function (item) {
+                return el("li", { textContent: item.name });
+              })
+            )
+          ])
+        ]);
+
+        /* Selected Independent Works Diptych */
+        const diptychCards = projects.map(function (project, idx) {
+          const isSecond = idx === 1;
+          const plateInnerClass =
+            "editorial-plate-inner " + (isSecond ? "editorial-plate-inner--tall" : "editorial-plate-inner--wide");
+
+          const inspectBtn = el("button", {
+            type: "button",
+            className: "link-editorial",
+            style: "background:transparent; border-top:0; border-left:0; border-right:0; padding-inline:0;",
+            textContent: "Project Notes",
+            onClick: function (ev) {
+              openProjectModal(project, ev.currentTarget);
+            }
+          });
+
+          return el("article", {
+            className: "diptych-item" + (isSecond ? " diptych-item--offset" : "")
+          }, [
+            el("div", { className: "editorial-plate-frame" }, [
+              el("div", { className: plateInnerClass }, [renderProjectVisual(project)])
+            ]),
+            el("div", { className: "work-meta-row" }, [
+              el("span", { className: "numeral-index", textContent: project.index + "." }),
+              el("span", { className: "meta-line", textContent: project.category })
+            ]),
+            el("h3", { className: "work-title", textContent: project.name }),
+            el("p", { className: "work-desc", textContent: project.shortOverview }),
+            el("div", { className: "work-actions" }, [
+              el("a", {
+                href: project.url,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                className: "link-editorial",
+                textContent: "Visit Live Site ↗"
+              }),
+              inspectBtn
+            ])
+          ]);
+        });
+
+        const worksSection = el("section", { className: "home-works", "aria-labelledby": "home-works-heading" }, [
+          el("div", { className: "section-header-row" }, [
+            el("div", {}, [
+              el("span", { className: "folio-kicker", textContent: "Selected Independent Works" }),
+              el("h2", { id: "home-works-heading", className: "section-title", textContent: "Two Curated Web Builds" })
+            ]),
+            el("a", { href: "#/portfolio", className: "link-editorial", textContent: "Open Full Collection →" })
+          ]),
+          el("div", { className: "diptych-grid" }, diptychCards)
+        ]);
+
+        /* Personal Journey & Contact Invitation */
+        const colophonSection = el("section", { "aria-label": "Personal journey and contact invitation" }, [
+          el("div", { className: "olive-divider" }, [createOliveDividerSvg()]),
+          el("div", { className: "home-colophon" }, [
+            el("div", {}, [
+              el("span", { className: "folio-kicker", textContent: "Personal Journey" }),
+              el("h2", { className: "ledger-heading", textContent: "Crafting from Indonesia, one detail at a time." }),
+              el("p", { style: "max-width: 60ch;", textContent: identity.journeySummary })
+            ]),
+            el("div", {}, [
+              el("a", { href: "#/contact", className: "btn-editorial", textContent: "Begin a Conversation →" })
+            ])
+          ])
+        ]);
+
+        return el("div", { className: "page-view" }, [
+          heroSection,
+          practiceSection,
+          worksSection,
+          colophonSection
+        ]);
+      }
+
+      function renderAboutPage() {
+        const { identity, biography, education, skills, profileIllustration } = PORTFOLIO_CONFIG;
+
+        const portraitCol = el("aside", { className: "about-portrait-col" }, [
+          el("figure", { style: "margin:0;" }, [
+            el("div", { className: "arch-frame" }, [
+              el("div", { className: "arch-inner" }, [renderProfileVisual()])
+            ]),
+            el("figcaption", {
+              className: "plate-caption",
+              textContent: profileIllustration.caption
+            })
+          ])
+        ]);
+
+        const bioParagraphs = biography.paragraphs.map(function (text, idx) {
+          return el("p", {
+            className: idx === 0 ? "dropcap-paragraph" : "",
+            style: idx === 0 ? "" : "max-width: var(--measure-prose); margin-bottom: 1.5rem;",
+            textContent: text
+          });
+        });
+
+        const identityRows = [
+          el("div", { className: "ledger-row" }, [
+            el("span", { className: "ledger-label", textContent: "Full Name" }),
+            el("span", { className: "ledger-value", textContent: identity.fullName })
+          ]),
+          el("div", { className: "ledger-row" }, [
+            el("span", { className: "ledger-label", textContent: "Positioning" }),
+            el("span", { className: "ledger-value", textContent: identity.role })
+          ]),
+          el("div", { className: "ledger-row" }, [
+            el("span", { className: "ledger-label", textContent: "Location" }),
+            el("span", { className: "ledger-value", textContent: identity.location })
+          ])
+        ];
+
+        education.forEach(function (edu) {
+          identityRows.push(
+            el("div", { className: "ledger-row" }, [
+              el("span", { className: "ledger-label", textContent: edu.label }),
+              el("span", { className: "ledger-value", textContent: edu.institution })
+            ])
+          );
+        });
+
+        function buildSkillColumn(title, items) {
+          return el("div", {}, [
+            el("h3", { className: "skill-group-title", textContent: title }),
+            el(
+              "ul",
+              { className: "skill-entries" },
+              items.map(function (item) {
+                return el("li", { className: "skill-entry" }, [
+                  el("span", { className: "skill-name", textContent: item.name }),
+                  el("span", { className: "skill-note", textContent: item.note })
+                ]);
+              })
+            )
+          ]);
+        }
+
+        const contentCol = el("div", {}, [
+          el("span", { className: "folio-kicker", textContent: "Folio 02 — Personal Editorial Profile" }),
+          el("h1", { className: "about-title", textContent: biography.headline }),
+          el("div", {}, bioParagraphs),
+
+          el("section", { className: "identity-ledger", "aria-label": "Identity and education" }, identityRows),
+
+          el("section", { className: "skills-section", "aria-labelledby": "skills-heading" }, [
+            el("span", { className: "folio-kicker", textContent: "Technical Skills" }),
+            el("h2", { id: "skills-heading", className: "section-title", textContent: "Languages & Web Technologies" }),
+            el("div", { className: "skills-columns" }, [
+              buildSkillColumn("Programming & Development", skills.programming),
+              buildSkillColumn("Web Technologies", skills.web)
+            ])
+          ]),
+
+          el("section", { className: "about-direction" }, [
+            el("h3", { textContent: biography.directionTitle }),
+            el("p", { textContent: biography.directionBody }),
+            el("a", { href: "#/portfolio", className: "link-editorial", textContent: "View Independent Projects →" })
+          ])
+        ]);
+
+        return el("div", { className: "page-view about-spread" }, [portraitCol, contentCol]);
+      }
+
+      function renderPortfolioPage() {
+        const { projects } = PORTFOLIO_CONFIG;
+
+        const intro = el("header", { className: "portfolio-intro" }, [
+          el("span", { className: "folio-kicker", textContent: "Folio 03 — Curated Creative Collection" }),
+          el("h1", { className: "portfolio-title", textContent: "Independent Front-End & Design Works" }),
+          el("p", {
+            style: "font-size: 1.05rem;",
+            textContent:
+              "Each project below was independently created by Keyntra Mulia Kariim—exploring clear visual structure, domain-appropriate user flows, and responsive web craftsmanship."
+          })
+        ]);
+
+        const entries = projects.map(function (project) {
+          const isPortrait = project.layoutVariant === "portrait";
+          const entryClass =
+            "exhibition-entry " + (isPortrait ? "exhibition-entry--portrait" : "exhibition-entry--landscape");
+          const innerClass =
+            "exhibition-plate-inner " + (isPortrait ? "exhibition-plate-inner--portrait" : "exhibition-plate-inner--landscape");
+
+          const specRows = [
+            el("div", { className: "exhibition-spec-row" }, [
+              el("span", { className: "exhibition-spec-label", textContent: "Category" }),
+              el("span", { className: "exhibition-spec-value", textContent: project.category })
+            ]),
+            el("div", { className: "exhibition-spec-row" }, [
+              el("span", { className: "exhibition-spec-label", textContent: "Attribution" }),
+              el("span", { className: "exhibition-spec-value", textContent: project.ownership })
+            ])
+          ];
+
+          if (Array.isArray(project.techStack) && project.techStack.length > 0) {
+            specRows.push(
+              el("div", { className: "exhibition-spec-row" }, [
+                el("span", { className: "exhibition-spec-label", textContent: "Verified Stack" }),
+                el("span", { className: "exhibition-spec-value", textContent: project.techStack.join(" · ") })
+              ])
+            );
+          }
+
+          const notesBtn = el("button", {
+            type: "button",
+            className: "btn-editorial btn-editorial--secondary",
+            textContent: "View Project Notes",
+            onClick: function (ev) {
+              openProjectModal(project, ev.currentTarget);
+            }
+          });
+
+          return el("article", { className: entryClass }, [
+            el("div", { className: "exhibition-media" }, [
+              el("div", { className: "exhibition-plate" }, [
+                el("div", { className: innerClass }, [renderProjectVisual(project)])
+              ])
+            ]),
+            el("div", { className: "exhibition-body" }, [
+              el("div", { className: "exhibition-header" }, [
+                el("span", { className: "numeral-index", textContent: "Project " + project.index }),
+                el("span", { "aria-hidden": "true", textContent: "·" }),
+                el("span", { className: "meta-line", textContent: project.category })
+              ]),
+              el("h2", { className: "exhibition-name", textContent: project.name }),
+              el("p", { className: "exhibition-summary", textContent: project.shortOverview }),
+              el("p", { className: "exhibition-summary", textContent: project.purpose }),
+              el("div", { className: "exhibition-specs" }, specRows),
+              el("div", { className: "exhibition-actions" }, [
+                el("a", {
+                  href: project.url,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className: "btn-editorial",
+                  textContent: "Open Live Website ↗"
+                }),
+                notesBtn
+              ])
+            ])
+          ]);
+        });
+
+        return el("div", { className: "page-view" }, [
+          intro,
+          el("section", { className: "exhibition-list", "aria-label": "Portfolio projects" }, entries)
+        ]);
+      }
+
+      function renderContactPage() {
+        const { identity, social, contact } = PORTFOLIO_CONFIG;
+        const wa = contact.whatsapp;
+
+        const whatsappSubtitle = wa.showPhoneNumber
+          ? wa.description + " (" + wa.displayNumber + ")"
+          : wa.description;
+
+        const channels = [
+          el("div", { className: "channel-row" }, [
+            el("div", { className: "channel-info" }, [
+              el("span", { className: "channel-icon" }, [createChannelIcon("whatsapp")]),
+              el("div", {}, [
+                el("h2", { className: "channel-name", textContent: wa.label }),
+                el("p", { className: "channel-desc", textContent: whatsappSubtitle })
+              ])
+            ]),
+            el("a", {
+              href: wa.url,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "btn-editorial",
+              textContent: wa.buttonText + " ↗"
+            })
+          ]),
+
+          el("div", { className: "channel-row" }, [
+            el("div", { className: "channel-info" }, [
+              el("span", { className: "channel-icon" }, [createChannelIcon("instagram")]),
+              el("div", {}, [
+                el("h2", { className: "channel-name", textContent: social.instagram.label + " — " + social.instagram.username }),
+                el("p", { className: "channel-desc", textContent: social.instagram.description })
+              ])
+            ]),
+            el("a", {
+              href: social.instagram.url,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "link-editorial",
+              textContent: "Open Instagram ↗"
+            })
+          ]),
+
+          el("div", { className: "channel-row" }, [
+            el("div", { className: "channel-info" }, [
+              el("span", { className: "channel-icon" }, [createChannelIcon("github")]),
+              el("div", {}, [
+                el("h2", { className: "channel-name", textContent: social.github.label + " — " + social.github.username }),
+                el("p", { className: "channel-desc", textContent: social.github.description })
+              ])
+            ]),
+            el("a", {
+              href: social.github.url,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "link-editorial",
+              textContent: "View Repositories ↗"
+            })
+          ])
+        ];
+
+        const sheet = el("section", { className: "contact-sheet", "aria-labelledby": "contact-heading" }, [
+          el("span", { className: "folio-kicker", textContent: "Folio 04 — Correspondence" }),
+          el("h1", { id: "contact-heading", className: "contact-title", textContent: contact.heading }),
+          el("p", { className: "contact-lead", textContent: contact.intro }),
+          el("div", { className: "channel-list" }, channels),
+          el("div", { className: "contact-colophon" }, [
+            el("div", {}, [
+              el("div", {
+                style: "font-family: var(--font-display); color: var(--text-primary);",
+                textContent: identity.fullName + " · " + identity.location
+              }),
+              el("div", { textContent: contact.closingNote })
+            ]),
+            createOliveDividerSvg()
+          ])
+        ]);
+
+        return el("div", { className: "page-view" }, [sheet]);
+      }
+
+      /* ========================================================================
+         7. HASH ROUTER & MOBILE MENU MANAGEMENT
+         ======================================================================== */
+      const ROUTES = {
+        "/": { title: "Home", render: renderHomePage },
+        "/about": { title: "About", render: renderAboutPage },
+        "/portfolio": { title: "Portfolio", render: renderPortfolioPage },
+        "/contact": { title: "Contact", render: renderContactPage }
+      };
+
+      function normalizeHashRoute(rawHash) {
+        if (!rawHash || rawHash === "#" || rawHash === "#/") return "/";
+        const cleaned = rawHash.replace(/^#/, "");
+        const withLeadingSlash = cleaned.charAt(0) === "/" ? cleaned : "/" + cleaned;
+        const normalized = withLeadingSlash.length > 1 ? withLeadingSlash.replace(/\/+$/, "") : "/";
+        return ROUTES[normalized] ? normalized : "/";
+      }
+
+      function closeMobileDrawer() {
+        const drawer = document.getElementById("mobile-drawer");
+        const openBtn = document.getElementById("mobile-menu-open");
+        if (!drawer || drawer.hidden) return;
+        drawer.classList.remove("is-open");
+        drawer.hidden = true;
+        if (openBtn) {
+          openBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+
+      function openMobileDrawer() {
+        const drawer = document.getElementById("mobile-drawer");
+        const openBtn = document.getElementById("mobile-menu-open");
+        const closeBtn = document.getElementById("mobile-menu-close");
+        if (!drawer) return;
+        drawer.hidden = false;
+        if (openBtn) {
+          openBtn.setAttribute("aria-expanded", "true");
+        }
+        requestAnimationFrame(function () {
+          drawer.classList.add("is-open");
+          if (closeBtn) closeBtn.focus();
+        });
+      }
+
+      function renderActiveRoute(shouldFocusMain) {
+        const routeKey = normalizeHashRoute(window.location.hash);
+        const route = ROUTES[routeKey];
+        const appRoot = document.getElementById("app-root");
+        const mainEl = document.getElementById("app-main");
+        if (!appRoot || !route) return;
+
+        closeMobileDrawer();
+        closeProjectModal();
+
+        document.title = route.title + " — " + PORTFOLIO_CONFIG.identity.fullName + " | " + PORTFOLIO_CONFIG.siteTitle;
+
+        const navItems = document.querySelectorAll("[data-route]");
+        navItems.forEach(function (link) {
+          const isMatch = link.getAttribute("data-route") === routeKey;
+          if (isMatch) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        appRoot.replaceChildren(route.render());
+
+        window.scrollTo({ top: 0, behavior: "auto" });
+        if (shouldFocusMain && mainEl) {
+          mainEl.focus({ preventScroll: true });
+        }
+      }
+
+      /* ========================================================================
+         8. STATIC CHROME POPULATION & APPLICATION INITIALIZATION
+         ======================================================================== */
+      function populateStaticChrome() {
+        const { identity, brandShort, social, contact } = PORTFOLIO_CONFIG;
+
+        const wordmark = document.getElementById("brand-wordmark");
+        const drawerWordmark = document.getElementById("drawer-brand-wordmark");
+        const drawerFooter = document.getElementById("drawer-footer-meta");
+        const footerIdentity = document.getElementById("footer-identity");
+        const footerLinks = document.getElementById("footer-links");
+
+        if (wordmark) wordmark.textContent = brandShort;
+        if (drawerWordmark) drawerWordmark.textContent = brandShort;
+        if (drawerFooter) {
+          drawerFooter.textContent = identity.fullName + " · " + identity.role + " · " + identity.location;
+        }
+        if (footerIdentity) {
+          footerIdentity.textContent =
+            identity.fullName + " — " + identity.role + " · " + identity.location;
+        }
+        if (footerLinks) {
+          footerLinks.replaceChildren(
+            el("a", { href: social.instagram.url, target: "_blank", rel: "noopener noreferrer", textContent: "Instagram" }),
+            el("a", { href: contact.whatsapp.url, target: "_blank", rel: "noopener noreferrer", textContent: "WhatsApp" }),
+            el("a", { href: social.github.url, target: "_blank", rel: "noopener noreferrer", textContent: "GitHub" })
+          );
+        }
+      }
+
+      function bindGlobalEvents() {
+        const mobileOpen = document.getElementById("mobile-menu-open");
+        const mobileClose = document.getElementById("mobile-menu-close");
+        if (mobileOpen) {
+          mobileOpen.addEventListener("click", openMobileDrawer);
+        }
+        if (mobileClose) {
+          mobileClose.addEventListener("click", function () {
+            closeMobileDrawer();
+            if (mobileOpen) mobileOpen.focus();
+          });
+        }
+
+        const modalBackdrop = document.getElementById("project-modal");
+        const modalCloseBtn = document.getElementById("modal-close-btn");
+        if (modalCloseBtn) {
+          modalCloseBtn.addEventListener("click", closeProjectModal);
+        }
+        if (modalBackdrop) {
+          modalBackdrop.addEventListener("click", function (ev) {
+            if (ev.target === modalBackdrop) {
+              closeProjectModal();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") {
+            closeProjectModal();
+            closeMobileDrawer();
+          }
+        });
+
+        window.addEventListener("hashchange", function () {
+          renderActiveRoute(true);
+        });
+      }
+
+      function init() {
+        populateStaticChrome();
+        bindGlobalEvents();
+        if (!window.location.hash) {
+          try {
+            window.history.replaceState(null, "", "#/");
+          } catch (err) {
+            window.location.hash = "#/";
+          }
+        }
+        renderActiveRoute(false);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
