@@ -321,6 +321,51 @@
       font-weight: 600;
     }
 
+    /* Language Switcher (Segmented Control on Desktop) */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: stretch;
+      height: 2.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-frame);
+      background-color: var(--bg-surface-elevated);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      padding: 0 0.75rem;
+      border: 0;
+      border-right: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color var(--transition-ui), color var(--transition-ui);
+    }
+
+    .lang-btn:last-child {
+      border-right: 0;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent-terracotta);
+      color: var(--btn-primary-text);
+      font-weight: 600;
+    }
+
     .mobile-menu-btn {
       display: none;
       align-items: center;
@@ -1277,15 +1322,37 @@
 
       .header-inner {
         min-height: 4rem;
-        gap: 1rem;
+        gap: 0.75rem;
       }
 
       .primary-nav {
         display: none;
       }
 
+      .lang-switcher {
+        margin-left: auto;
+        margin-right: 0;
+        border-color: var(--btn-secondary-border);
+        background: transparent;
+      }
+
+      .lang-btn:not(.active) {
+        display: none;
+      }
+
+      .lang-btn.active {
+        width: 2.75rem;
+        min-width: 2.75rem;
+        padding: 0;
+        border-right: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
       .mobile-menu-btn {
         display: inline-flex;
+        margin-left: 0;
       }
 
       .main-content {
@@ -1352,6 +1419,23 @@
           <a href="#/portfolio" class="nav-link" data-route="/portfolio">Portfolio</a>
           <a href="#/contact" class="nav-link" data-route="/contact">Contact</a>
         </nav>
+
+        <div class="lang-switcher" role="group" aria-label="Language selection">
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="en"
+            aria-pressed="true"
+            aria-label="Switch language to English"
+          >EN</button>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="id"
+            aria-pressed="false"
+            aria-label="Switch language to Indonesian"
+          >ID</button>
+        </div>
 
         <button
           type="button"
@@ -1582,6 +1666,211 @@
           }
         }
       };
+
+      /* ========================================================================
+         1B. INDONESIAN TRANSLATIONS + TRANSLATOR
+         ======================================================================== */
+      const I18N_ID = (function () {
+        const C = PORTFOLIO_CONFIG;
+        const exact = {};
+        const parts = [];
+        function add(en, id) { if (en) exact[en] = id; }
+
+        /* --- Content that lives in PORTFOLIO_CONFIG --- */
+        add(C.identity.heroHeadlineLead, "Menjembatani kode yang bersih");
+        add(C.identity.heroHeadlineItalic, "dan keahlian visual yang hangat.");
+        add(C.identity.heroIntro, "Berbasis di Indonesia, saya membangun pengalaman digital yang bersih, fungsional, dan ramah pengguna—memadukan kejelasan visual dengan struktur front-end yang dipikirkan matang.");
+        add(C.identity.journeySummary, "Berakar pada studi langsung di SMK Al-Hadiid 1 Cileungsi, karya saya mengeksplorasi bagaimana tipografi yang tenang, komposisi yang seimbang, dan kode yang andal mengubah antarmuka web sehari-hari menjadi ruang yang berkesan.");
+        add(C.biography.headline, "Kejelasan desain bertemu disiplin front-end.");
+        add(C.biography.paragraphs[0], "Halo, saya seorang front-end developer dan desainer junior yang berbasis di Indonesia. Saya berfokus membangun pengalaman digital yang bersih, fungsional, dan ramah pengguna. Saya suka menjembatani desain dan kode untuk menciptakan sesuatu yang tampak indah dan bekerja dengan sempurna.");
+        add(C.biography.paragraphs[1], "Setiap proyek dimulai dari struktur dan tujuan: membentuk hierarki informasi yang jelas, memilih proporsi yang tenang, dan menulis kode yang mudah dirawat agar pengunjung dapat bergerak dengan leluasa menuju hal yang penting.");
+        add(C.biography.directionTitle, "Arah Pengembangan Diri");
+        add(C.biography.directionBody, "Terus menyempurnakan arsitektur front-end, sistem tata letak responsif, dan desain antarmuka yang aksesibel—memperlakukan setiap proyek mandiri sebagai kesempatan memadukan arah visual yang ekspresif dengan rekayasa browser yang andal.");
+        add(C.profileIllustration.alt, "Ilustrasi editorial vintage yang menggambarkan seorang pria beristirahat dengan tenang di Laut Mediterania yang diterpa matahari");
+        add(C.profileIllustration.caption, "Plat II — Studi Cakrawala Tenang, Laut Mediterania");
+        add(C.contact.heading, "Mari mulai percakapan yang bermakna.");
+        add(C.contact.intro, "Baik Anda ingin membahas antarmuka front-end, berkolaborasi dalam proyek web kreatif, atau memberi masukan tentang karya saya, silakan hubungi melalui salah satu kanal terverifikasi di bawah ini.");
+        add(C.contact.closingNote, "Terima kasih telah meluangkan waktu membaca folio ini.");
+        add(C.contact.whatsapp.description, "Pesan pribadi langsung untuk pertanyaan dan kolaborasi.");
+        add(C.contact.whatsapp.buttonText + " ↗", "Kirim Pesan via WhatsApp ↗");
+        add(C.social.instagram.description, "Eksplorasi visual, catatan sehari-hari, dan pesan langsung.");
+        add(C.social.github.description, "Repositori kode sumber, karya mandiri, dan eksperimen front-end.");
+
+        const skillNotes = {
+          "JavaScript runtime & tooling": "Runtime JavaScript & perangkat pendukung",
+          "Typed application logic": "Logika aplikasi bertipe",
+          "Scripting & general programming": "Scripting & pemrograman umum",
+          "Semantic document structure": "Struktur dokumen semantik",
+          "Responsive layout & visual systems": "Tata letak responsif & sistem visual"
+        };
+        Object.keys(skillNotes).forEach(function (k) { add(k, skillNotes[k]); });
+
+        const projectsId = [
+          {
+            category: "Situs Web Perjalanan & Pariwisata",
+            shortOverview: "Etalase perjalanan dan tur yang disusun berdasarkan destinasi pilihan, harga paket yang transparan, dan pertanyaan pemesanan langsung.",
+            purpose: "Dirancang untuk membantu wisatawan menjelajahi penawaran tur dengan jelas—mengatur sorotan destinasi, transparansi harga, dan akses pertanyaan via WhatsApp yang mudah tanpa visual yang berlebihan.",
+            alt: "Plat pratinjau editorial untuk situs web perjalanan dan pariwisata Zorrextour"
+          },
+          {
+            category: "Situs Web Layanan Kesehatan & Rumah Sakit",
+            shortOverview: "Profil rumah sakit dan antarmuka janji temu yang aksesibel, mengutamakan keterbacaan untuk berbagai usia, termasuk pengunjung lanjut usia.",
+            purpose: "Dibangun dengan tipografi kontras tinggi yang tenang dan navigasi yang lugas—menampilkan layanan medis, profil dokter spesialis, jadwal praktik, dan alur pemesanan janji temu 3 langkah via WhatsApp.",
+            alt: "Plat pratinjau editorial untuk situs web layanan kesehatan Altair Hospital"
+          }
+        ];
+        C.projects.forEach(function (proj, i) {
+          const t = projectsId[i];
+          if (!t) return;
+          add(proj.shortOverview, t.shortOverview);
+          add(proj.purpose, t.purpose);
+          add(proj.screenshotAlt, t.alt);
+          add(proj.ownership, "Dibuat secara mandiri oleh Keyntra Mulia Kariim");
+          parts.push([proj.category, t.category]);
+        });
+
+        /* --- UI strings written inside the render functions / HTML --- */
+        const ui = {
+          "Skip to main content": "Lewati ke konten utama",
+          "Home": "Beranda", "About": "Tentang", "Portfolio": "Portofolio", "Contact": "Kontak",
+          "Primary navigation": "Navigasi utama",
+          "Language selection": "Pilihan bahasa",
+          "Switch language to English": "Ganti bahasa ke Inggris",
+          "Switch language to Indonesian": "Ganti bahasa ke Indonesia",
+          "Open navigation menu": "Buka menu navigasi",
+          "Close navigation menu": "Tutup menu navigasi",
+          "Site navigation": "Navigasi situs",
+          "Mobile navigation": "Navigasi seluler",
+          "Close project notes": "Tutup catatan proyek",
+          "Creative and technical focus": "Fokus kreatif dan teknis",
+          "Personal journey and contact invitation": "Perjalanan pribadi dan ajakan menghubungi",
+          "Identity and education": "Identitas dan pendidikan",
+          "Portfolio projects": "Proyek portofolio",
+          "Vintage Mediterranean architectural coastal illustration with sun-washed terrace, olive sprig, and terracotta vessel": "Ilustrasi pesisir arsitektural Mediterania vintage dengan teras diterpa matahari, ranting zaitun, dan bejana terakota",
+          "Vintage Mediterranean": "Mediterania Vintage",
+
+          /* Home */
+          "Explore Selected Works →": "Jelajahi Karya Pilihan →",
+          "Read Personal Profile": "Baca Profil Pribadi",
+          "Edition I — Vintage Mediterranean": "Edisi I — Mediterania Vintage",
+          "Plate I — Sun-washed limestone, sea horizon, and quiet craft.": "Plat I — Batu kapur diterpa matahari, cakrawala laut, dan keahlian yang tenang.",
+          "Design Perspective": "Perspektif Desain",
+          "Interface & Editorial Structure": "Antarmuka & Struktur Editorial",
+          "Focused on readable hierarchy, calm spacing, and human-friendly digital flows—shaped so visual warmth never gets in the way of clarity.": "Berfokus pada hierarki yang mudah dibaca, jarak yang tenang, dan alur digital yang ramah manusia—dibentuk agar kehangatan visual tidak pernah mengganggu kejelasan.",
+          "About my approach →": "Tentang pendekatan saya →",
+          "Technical Foundations": "Fondasi Teknis",
+          "Core Languages & Web Craft": "Bahasa Inti & Keahlian Web",
+          "Translating layout intent into structured semantic markup, responsive styling, and dependable client-side code.": "Menerjemahkan maksud tata letak menjadi markup semantik yang terstruktur, gaya responsif, dan kode sisi klien yang andal.",
+          "Selected Independent Works": "Karya Mandiri Pilihan",
+          "Two Curated Web Builds": "Dua Karya Web Pilihan",
+          "Open Full Collection →": "Buka Koleksi Lengkap →",
+          "Visit Live Site ↗": "Kunjungi Situs ↗",
+          "Project Notes": "Catatan Proyek",
+          "Personal Journey": "Perjalanan Pribadi",
+          "Crafting from Indonesia, one detail at a time.": "Berkarya dari Indonesia, satu detail demi satu detail.",
+          "Begin a Conversation →": "Mulai Percakapan →",
+
+          /* About */
+          "Folio 02 — Personal Editorial Profile": "Folio 02 — Profil Editorial Pribadi",
+          "Full Name": "Nama Lengkap", "Positioning": "Posisi", "Location": "Lokasi", "Education": "Pendidikan",
+          "Technical Skills": "Keahlian Teknis",
+          "Languages & Web Technologies": "Bahasa & Teknologi Web",
+          "Programming & Development": "Pemrograman & Pengembangan",
+          "Web Technologies": "Teknologi Web",
+          "View Independent Projects →": "Lihat Proyek Mandiri →",
+
+          /* Portfolio */
+          "Folio 03 — Curated Creative Collection": "Folio 03 — Koleksi Kreatif Pilihan",
+          "Independent Front-End & Design Works": "Karya Front-End & Desain Mandiri",
+          "Each project below was independently created by Keyntra Mulia Kariim—exploring clear visual structure, domain-appropriate user flows, and responsive web craftsmanship.": "Setiap proyek di bawah ini dibuat secara mandiri oleh Keyntra Mulia Kariim—mengeksplorasi struktur visual yang jelas, alur pengguna yang sesuai bidangnya, dan keahlian web yang responsif.",
+          "Category": "Kategori", "Attribution": "Atribusi",
+          "Open Live Website ↗": "Buka Situs Web ↗",
+          "View Project Notes": "Lihat Catatan Proyek",
+          "WORLD TRIP FOLIO": "FOLIO PERJALANAN DUNIA",
+          "CARE & APPOINTMENT FLOW": "ALUR PERAWATAN & JANJI TEMU",
+
+          /* Modal */
+          "Overview": "Ikhtisar", "Purpose": "Tujuan", "Authorship": "Kepenulisan",
+          "Visit Live Website ↗": "Kunjungi Situs Web ↗",
+
+          /* Contact */
+          "Folio 04 — Correspondence": "Folio 04 — Korespondensi",
+          "Open Instagram ↗": "Buka Instagram ↗",
+          "View Repositories ↗": "Lihat Repositori ↗",
+
+          /* Meta description */
+          "Personal branding and editorial creative portfolio of Keyntra Mulia Kariim, Junior Front-End Developer & Designer based in Indonesia.": "Branding pribadi dan portofolio kreatif editorial milik Keyntra Mulia Kariim, Front-End Developer & Desainer Junior yang berbasis di Indonesia."
+        };
+        Object.keys(ui).forEach(function (k) { add(k, ui[k]); });
+
+        /* Fragments inside combined strings (footer, kickers, "Plate 01 — …", "Project 01") */
+        parts.push([C.identity.role, "Front-End Developer & Desainer Junior"]);
+        parts.push(["Plate", "Plat"]);
+        parts.push(["Project", "Proyek"]);
+        parts.sort(function (a, b) { return b[0].length - a[0].length; });
+
+        return { exact: exact, parts: parts };
+      })();
+
+      const textOriginals = new WeakMap();
+      const attrOriginals = new WeakMap();
+      const TRANSLATABLE_ATTRS = ["aria-label", "alt"];
+
+      function translateString(str, lang) {
+        if (lang !== "id" || !str) return str;
+        const core = str.trim();
+        if (!core) return str;
+        const lead = str.match(/^\s*/)[0];
+        const trail = str.match(/\s*$/)[0];
+        if (Object.prototype.hasOwnProperty.call(I18N_ID.exact, core)) {
+          return lead + I18N_ID.exact[core] + trail;
+        }
+        let out = core;
+        I18N_ID.parts.forEach(function (pair) { out = out.split(pair[0]).join(pair[1]); });
+        return lead + out + trail;
+      }
+
+      function applyTranslations(root) {
+        const scope = root || document.body;
+        const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            const tag = node.parentNode ? node.parentNode.nodeName.toLowerCase() : "";
+            return tag === "script" || tag === "style" ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+        textNodes.forEach(function (node) {
+          if (!textOriginals.has(node)) textOriginals.set(node, node.nodeValue);
+          const next = translateString(textOriginals.get(node), currentLang);
+          if (node.nodeValue !== next) node.nodeValue = next;
+        });
+
+        scope.querySelectorAll("[aria-label], [alt]").forEach(function (node) {
+          let store = attrOriginals.get(node);
+          if (!store) { store = {}; attrOriginals.set(node, store); }
+          TRANSLATABLE_ATTRS.forEach(function (attr) {
+            if (!node.hasAttribute(attr)) return;
+            if (!(attr in store)) store[attr] = node.getAttribute(attr);
+            node.setAttribute(attr, translateString(store[attr], currentLang));
+          });
+        });
+      }
+
+      function updateDocumentMeta() {
+        const route = ROUTES[normalizeHashRoute(window.location.hash)];
+        if (route) {
+          document.title =
+            translateString(route.title, currentLang) + " — " +
+            PORTFOLIO_CONFIG.identity.fullName + " | " +
+            translateString(PORTFOLIO_CONFIG.siteTitle, currentLang);
+        }
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta) {
+          if (!meta.hasAttribute("data-en")) meta.setAttribute("data-en", meta.getAttribute("content"));
+          meta.setAttribute("content", translateString(meta.getAttribute("data-en"), currentLang));
+        }
+      }
 
       /* ========================================================================
          2. SAFE DOM & SVG HELPERS
@@ -2094,6 +2383,7 @@
         );
 
         bodyEl.replaceChildren.apply(bodyEl, notes);
+        applyTranslations(backdrop);
         backdrop.hidden = false;
         requestAnimationFrame(function () {
           backdrop.classList.add("is-open");
@@ -2575,8 +2865,6 @@
         closeMobileDrawer();
         closeProjectModal();
 
-        document.title = route.title + " — " + PORTFOLIO_CONFIG.identity.fullName + " | " + PORTFOLIO_CONFIG.siteTitle;
-
         const navItems = document.querySelectorAll("[data-route]");
         navItems.forEach(function (link) {
           const isMatch = link.getAttribute("data-route") === routeKey;
@@ -2588,6 +2876,8 @@
         });
 
         appRoot.replaceChildren(route.render());
+        applyTranslations(appRoot);
+        updateDocumentMeta();
 
         window.scrollTo({ top: 0, behavior: "auto" });
         if (shouldFocusMain && mainEl) {
@@ -2623,6 +2913,54 @@
             el("a", { href: social.github.url, target: "_blank", rel: "noopener noreferrer", textContent: "GitHub" })
           );
         }
+      }
+
+      const LANG_STORAGE_KEY = "vintage-mediterranean-lang";
+      let currentLang = "en";
+
+      function readSavedLanguage() {
+        try {
+          const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+          return saved === "id" ? "id" : "en";
+        } catch (err) {
+          return "en";
+        }
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang === "id" ? "id" : "en";
+        document.documentElement.setAttribute("lang", currentLang);
+
+        const buttons = document.querySelectorAll(".lang-switcher .lang-btn");
+        buttons.forEach(function (btn) {
+          const isActive = btn.getAttribute("data-lang") === currentLang;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-pressed", String(isActive));
+        });
+
+        applyTranslations(document.body);
+        updateDocumentMeta();
+
+        try {
+          window.localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (err) {
+          /* Ignore storage errors in restricted contexts */
+        }
+      }
+
+      function bindLanguageSwitcher() {
+        const buttons = document.querySelectorAll(".lang-switcher .lang-btn");
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const isMobileSingle = window.matchMedia("(max-width: 720px)").matches;
+            if (isMobileSingle) {
+              setLanguage(currentLang === "en" ? "id" : "en");
+              return;
+            }
+            const targetLang = btn.getAttribute("data-lang");
+            setLanguage(targetLang);
+          });
+        });
       }
 
       function bindGlobalEvents() {
@@ -2665,6 +3003,8 @@
 
       function init() {
         populateStaticChrome();
+        setLanguage(readSavedLanguage());
+        bindLanguageSwitcher();
         bindGlobalEvents();
         if (!window.location.hash) {
           try {
